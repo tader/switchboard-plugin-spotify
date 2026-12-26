@@ -3,24 +3,55 @@
   "name": "Spotify",
   "version": "1.2.0",
   "description": "Playback, playlists and library on Spotify.",
-  "dependencies": [
-    "oauth2"
-  ],
   "icon": "icon.svg",
-  "settings": [
-    {
-      "key": "clientId",
-      "label": "Client ID",
-      "description": "From an app at developer.spotify.com/dashboard with the Web API enabled. Add Switchboard's redirect URI to it, and while the app is in development mode, add each user under User Management."
-    },
-    {
-      "key": "clientSecret",
-      "label": "Client secret",
-      "type": "secret",
-      "description": "Optional for signing in; needed for app-only access."
-    }
-  ],
-  "dependencyVersions": {
-    "oauth2": "^1.0.0"
+  "main": "isolated.ts",
+  "permissions": {
+    "version": 1,
+    "required": [
+      {
+        "type": "network.http",
+        "rules": [
+          {
+            "origin": "https://api.spotify.com",
+            "path": "/v1",
+            "methods": [
+              "GET",
+              "POST",
+              "PUT",
+              "DELETE"
+            ],
+            "hostApi": {
+              "identityPath": "/v1/me",
+              "signIn": {
+                "authorizeUrl": "https://accounts.spotify.com/authorize",
+                "tokenUrl": "https://accounts.spotify.com/api/token",
+                "basic": true,
+                "showDialog": true,
+                "clientCredentials": true,
+                "scopes": [
+                  "user-read-private",
+                  "user-read-email",
+                  "user-read-playback-state",
+                  "user-modify-playback-state",
+                  "user-read-currently-playing",
+                  "user-read-recently-played",
+                  "user-top-read",
+                  "user-library-read",
+                  "user-library-modify",
+                  "playlist-read-private",
+                  "playlist-read-collaborative",
+                  "playlist-modify-private",
+                  "playlist-modify-public"
+                ]
+              },
+              "reference": {
+                "url": "https://raw.githubusercontent.com/sonallux/spotify-web-api/main/fixed-spotify-open-api.yml",
+                "format": "yaml"
+              }
+            }
+          }
+        ]
+      }
+    ]
   }
 }
