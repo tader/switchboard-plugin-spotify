@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-spotify/compare/v1.2.0...v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* use isolated host API connections for Spotify ([#6](https://github.com/tader/switchboard-plugin-spotify/issues/6))
+
+### Features
+
+* use isolated host API connections for Spotify ([#6](https://github.com/tader/switchboard-plugin-spotify/issues/6)) ([05c1b80](https://github.com/tader/switchboard-plugin-spotify/commit/05c1b8019293afe0fb23dbc60af59cece8f5f355))
+
 ## [1.2.0](https://github.com/tader/switchboard-plugin-spotify/compare/v1.1.0...v1.2.0) (2026-11-26)
 
 
