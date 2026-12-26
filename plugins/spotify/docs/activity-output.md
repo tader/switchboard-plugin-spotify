@@ -1,10 +1,7 @@
----
-title: Spotify Activity output
-services: [spotify]
----
+# Spotify connection setup
 
-For a local **Sign in with Spotify** connection, a successful GET /v1/me request can save an Activity output preview containing only account_id. Email, images, display name, the separate user id and all other fields are omitted.
+In the Spotify developer dashboard, enable the Web API and register the callback URL shown by Switchboard. Save the client ID in plugin settings. Add the client secret for application-only access. While the app is in development mode, add each user under User Management.
 
-Open the request in Activity and choose **View output**. The default availability is four hours; an administrator can change it in **Admin → Activity retention**. Expired previews cannot be recovered. Retry only reloads the preview.
+Switchboard authorizes at accounts.spotify.com and sends authenticated API calls only to api.spotify.com under /v1. Use relative routes such as /me. The API reference comes from raw.githubusercontent.com. Activity output previews are unavailable in this version.
 
-App-only connections, peer requests, sign-in, token exchanges, upstream errors and redirects do not save previews. Missing or invalid account IDs and responses larger than 16 KiB are also omitted. Capture requires a compatible Switchboard installation with output storage enabled. Managed restores discard live previews.
+After upgrading from an earlier version, re-enter OAuth settings and create new connections. Update saved calls to use the new connections.
