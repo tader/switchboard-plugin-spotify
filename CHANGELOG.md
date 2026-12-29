@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/tader/switchboard-plugin-spotify/compare/v2.0.0...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#8](https://github.com/tader/switchboard-plugin-spotify/issues/8))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#8](https://github.com/tader/switchboard-plugin-spotify/issues/8)) ([92b2d14](https://github.com/tader/switchboard-plugin-spotify/commit/92b2d143b7987ce348e5adfb09dd682c7009c56e))
+
 ## [2.0.0](https://github.com/tader/switchboard-plugin-spotify/compare/v1.2.0...v2.0.0) (2026-12-26)
 
 
